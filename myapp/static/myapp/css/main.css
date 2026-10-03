@@ -10,9 +10,17 @@ button {
 aside {
     float: left;
     background: dimgrey;
-    width: 25%;
-    padding: 2.5%;
+    width: 20%;
+    padding: 1%;
     height: 100vh;
-    color: white;
+    color: rgb(0, 0, 0);
     border-right: 5px solid #4d4d4d;
+}
+
+li {
+
+    a {
+        margin-left: 5%;
+    }
+    
 }
