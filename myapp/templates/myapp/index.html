@@ -1,0 +1,29 @@
+{% extends 'myapp/layout.html' %}
+
+
+{% block title%}Головна сторінка{% endblock %}
+
+
+
+{% block content%}
+
+<h1>Головна сторінка</h1>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+</form>
+
+{% if username %}
+    <p>Your name is {{username}}</p>
+{% endif %}
+
+{% for visitor in visitors %}
+   <a href="{% url 'visitor_detail' visitor_id=visitor.id %}">  <p>{{ visitor.name }}</p> </a>
+{% endfor %}
+
+{% for message in messages%}
+    <p>{{ message }} </p>
+{% endfor %}
+
+{% endblock %}
