@@ -3,7 +3,7 @@
 {% block title %}Відвідувач{% endblock %}
 
 {% block content %}
-    <a href="{% url %}"> <h1>{{ visitor.name }}</h1> </a>
+    <a href="{% url 'visitor_detail' visitor_id=visitor.id %}"> <h1>{{ visitor.name }}</h1> </a>
     <p>Дата додавання: {{ visitor.created_at }}</p>
     <a href="/">До списку</a>
 {% endblock %}

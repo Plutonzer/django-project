@@ -6,6 +6,11 @@ button {
     border-radius: 70px;
 }
 
+input {
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
 
 aside {
     float: left;

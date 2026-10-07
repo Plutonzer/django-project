@@ -14,6 +14,11 @@
     <button type="submit">Submit</button>
 </form>
 
+<form method="GET">
+    <input type="text" name="q" placeholder="Search visitors..." value="{{ q|default_if_none:'' }}">
+    <button type="submit">Search</button>
+</form>
+
 {% if username %}
     <p>Your name is {{username}}</p>
 {% endif %}

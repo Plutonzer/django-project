@@ -12,15 +12,14 @@ from django.contrib import messages
 def hello(request):
     return HttpResponse("Hello, Django!")
 
-def greet(request):
-    name = request.GET.get("name")
+def greet(request, name):
     age = request.GET.get("age")
 
     if name is None or name == "":
         return HttpResponse("Name is required")
 
     if age is None or age == "":
-        return HttpResponse("Age is required")
+        return HttpResponse(f"{name}, age is required")
 
     try:
         age = int(age)
@@ -36,6 +35,12 @@ def greet(request):
 def index(request):
     username = None
     visitors = Visitor.objects.order_by("-created_at")
+
+    q = request.GET.get("q")
+    if q:
+        visitors = visitors.filter(name__icontains=q)
+    
+
 
     if request.method == "POST":
         form = UsernameForm(request.POST)
@@ -54,7 +59,8 @@ def index(request):
     return render(request, "myapp/index.html",
                   {"username": username,
                   "form": form,
-                    "visitors": visitors,}
+                    "visitors": visitors,
+                    "q": q}
                   )
 
 
